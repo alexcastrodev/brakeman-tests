@@ -1,10 +1,11 @@
-# Testar warnings de SQL injection do Brakeman
+# Reprodução de SQL injection do Brakeman
 
-Reprodução dos testes
+App Rails mínimo que isola o padrão de SQL injection flaggado pelo Brakeman:
+um fragmento SQL com interpolação crua de um período (`INTERVAL '#{period}'`)
+montado numa CTE e enviado ao `conn.execute`.
 
-## Rodar (1 comando)
+## Testar
 
 ```bash
-./run.sh          # modo CI (-z, respeita config/brakeman.ignore)
-./run.sh --all    # mostra todos os warnings do arquivo
+bundle exec brakeman
 ```
